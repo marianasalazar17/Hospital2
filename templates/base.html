@@ -15,7 +15,8 @@
 <nav>
 <a href="/" class="{% if request.path == '/' %}activo{% endif %}">Dashboard</a>
 <a href="/empleados" class="{% if request.path == '/empleados' %}activo{% endif %}">Colaboradores</a>
-<a href="/empleados/nuevo" class="{% if request.path == '/empleados/nuevo' %}activo{% endif %}">Registrar empleado</a>
+<a href="/empleados/nuevo" class="{% if request.path == '/empleados/nuevo' %}activo{% endif %}">Registrar colaborador</a>
+  <a href="/manual">Ayuda</a>
 {% if session.get('correo') %}<a href="/salir">Salir ({{ session.get('nombre') }})</a>{% else %}<a href="/login/microsoft">Entrar con Microsoft</a>{% endif %}
 </nav>
 </header>
