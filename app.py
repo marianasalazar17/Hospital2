@@ -57,7 +57,13 @@ def estado_version(version, ultima, vencimiento):
 # MARIANA SALAZAR: conexión a MySQL (XAMPP: usuario root, sin contraseña)
 # ---------------------------------------------------------------
 def conectar():
-    return mysql.connector.connect(host="localhost", user="root", password="", database="hospital")
+    return mysql.connector.connect(
+        host=os.environ.get("DB_HOST", "localhost"),
+        user=os.environ.get("DB_USER", "root"),
+        password=os.environ.get("DB_PASSWORD", ""),
+        database=os.environ.get("DB_NAME", "hospital"),
+        port=int(os.environ.get("DB_PORT", "3306")),
+    )
 
 
 def obtener_perfiles(cursor):
@@ -748,6 +754,46 @@ def portal():
             return redirect("/")
         error = "Correo o contraseña incorrectos."
     return render_template("login.html", error=error)
+
+
+def construir_msal():
+    return msal.ConfidentialClientApplication(
+        MS_CLIENT_ID,
+        authority=f"https://login.microsoftonline.com/{MS_TENANT_ID}",
+        client_credential=MS_CLIENT_SECRET,
+    )
+
+@app.route("/login/microsoft")
+def login_microsoft():
+    url = construir_msal().get_authorization_request_url(
+        ["User.Read"], redirect_uri=MS_REDIRECT_URI
+    )
+    return redirect(url)
+
+@app.route("/callback")
+def callback():
+    resultado = construir_msal().acquire_token_by_authorization_code(
+        request.args["code"], scopes=["User.Read"], redirect_uri=MS_REDIRECT_URI
+    )
+    claims = resultado.get("id_token_claims", {})
+    correo = claims.get("preferred_username", "").lower()
+    conn = conectar()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("SELECT nombre, rol FROM usuarios WHERE correo = %s", (correo,))
+    usuario = cursor.fetchone()
+    cursor.close()
+    conn.close()
+    if not usuario:
+        abort(403)
+    session["correo"] = correo
+    session["nombre"] = usuario["nombre"]
+    session["rol"] = usuario["rol"]
+    return redirect("/")
+
+@app.route("/salir")
+def salir():
+    session.clear()
+    return redirect("/")
 
 
 if __name__ == "__main__":
