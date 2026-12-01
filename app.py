@@ -796,11 +796,10 @@ def salir():
     return redirect("/")
 
 
-if __name__ == "__main__":
-
-    @app.route("/manual")
+@app.route("/manual")
 def manual():
     return render_template("manual.html")
-    
-    app.run(debug=True)
 
+
+if __name__ == "__main__":
+    app.run(debug=True)
