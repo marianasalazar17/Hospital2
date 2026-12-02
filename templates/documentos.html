@@ -9,7 +9,7 @@
 {% for t in tipos %}<a href="/documentos?tipo={{ t|urlencode }}" class="{% if tipo == t %}activa{% endif %}">{{ t }}</a>{% endfor %}
 </nav>
 <table>
-<tr><th>Empleado</th><th>Documento</th><th>Estado</th><th>Versiones</th><th>Acciones</th></tr>
+<tr><th>Colaborador</th><th>Documento</th><th>Estado</th><th>Versiones</th><th>Acciones</th></tr>
 {% for f in filas %}
 <tr>
 <td><a href="/empleados/{{ f.emp_id }}">{{ f.nombre }}</a></td>
