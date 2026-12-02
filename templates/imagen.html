@@ -2,7 +2,7 @@
 {% block titulo %}{{ doc["documento"] }}{% endblock %}
 {% block contenido %}
 <h1>{{ doc["documento"] }}</h1>
-<p class="sub">Empleado: {{ doc["nombre"] }}</p>
+<p class="sub">Colaborador: {{ doc["nombre"] }}</p>
 <div class="acciones">
 <a class="boton" href="/documentos/{{ doc['id'] }}/subir">Agregar imagen</a>
 <a class="boton gris" href="/documentos/{{ doc['id'] }}/versiones">Ver todas las versiones</a>
