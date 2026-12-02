@@ -819,5 +819,28 @@ def manual():
     return render_template("manual.html")
 
 
+@app.route("/vencimientos")
+def vencimientos():
+    conn = conectar()
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute("""
+        SELECT e.nombre, d.documento, a.fecha_vencimiento
+        FROM archivos a
+        JOIN documentos d ON d.id = a.documento_id
+        JOIN empleados e ON e.id = d.empleado_id
+        WHERE a.version = (
+            SELECT MAX(version) FROM archivos
+            WHERE documento_id = a.documento_id
+        )
+        AND a.fecha_vencimiento BETWEEN CURDATE()
+            AND CURDATE() + INTERVAL 30 DAY
+        ORDER BY a.fecha_vencimiento
+    """)
+    filas = cursor.fetchall()
+    cursor.close()
+    conn.close()
+    return render_template("vencimientos.html", filas=filas)
+
+
 if __name__ == "__main__":
     app.run(debug=True)
