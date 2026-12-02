@@ -162,6 +162,39 @@ img.icono { width: 44px; height: 44px; display: block; margin-bottom: 6px; }
 .modal button { min-width: 140px; }
 .modal-fondo[hidden] { display: none; }
 .modal button.peligro { padding: 10px 16px; font-size: 15px; }
+/* ---------- Diseño para celular ---------- */
 @media (max-width: 720px) {
-  .registro { grid-template-columns: 1fr; }
+    .registro,
+    .requisitos,
+    .lista-tarjetas {
+        grid-template-columns: 1fr;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+    .encabezado h1,
+    h1 {
+        font-size: 1.6rem;
+    }
+    .botones,
+    .hero-botones,
+    .acciones {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .cabecera,
+    .contenedor {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    .hero::after {
+        display: none;
+    }
+    .buscador input,
+    input,
+    select {
+        width: 100%;
+    }
 }
