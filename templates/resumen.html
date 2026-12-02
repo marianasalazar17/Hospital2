@@ -6,12 +6,12 @@
 <p class="hero-etiqueta">Recursos Humanos</p>
 <h1>Expedientes digitales del personal</h1>
 <p>Excelencia en medicina empieza por un equipo con su documentación al día.</p>
-<p class="hero-botones"><a class="boton claro" href="/empleados/nuevo">Registrar empleado</a> <a class="boton" href="/empleados">Ver empleados</a></p>
+<p class="hero-botones"><a class="boton claro" href="/empleados/nuevo">Registrar colaborador</a> <a class="boton" href="/empleados">Ver colaboradores</a></p>
 </div>
 </section>
 
 <h2 class="seccion">Estado de los expedientes</h2>
-<p class="sub">Total de empleados: <strong>{{ total }}</strong> · Expedientes completos: <strong>{{ porcentaje }}%</strong></p>
+<p class="sub">Total de colaboradores: <strong>{{ total }}</strong> · Expedientes completos: <strong>{{ porcentaje }}%</strong></p>
 <div class="barra"><div class="relleno" style="width: {{ porcentaje }}%"></div></div>
 <div class="tarjetas">
 <div class="tarjeta completo"><span class="numero">{{ completos }}</span>Expedientes completos</div>
@@ -30,12 +30,12 @@
 
 <h2 class="seccion">Tablas</h2>
 <div class="portales">
-<a class="portal" href="/empleados"><img class="icono" src="{{ url_for('static', filename='iconos/empleados.svg') }}" alt=""><strong>Empleados</strong><span class="txt">Cada empleado con el estado de sus documentos</span></a>
+<a class="portal" href="/empleados"><img class="icono" src="{{ url_for('static', filename='iconos/empleados.svg') }}" alt=""><strong>Colaboradores</strong><span class="txt">Cada colaborador con el estado de sus documentos</span></a>
 <a class="portal" href="/documentos"><img class="icono" src="{{ url_for('static', filename='iconos/documentos.svg') }}" alt=""><strong>Documentos</strong><span class="txt">Todos los documentos, sus versiones y archivos</span></a>
 <a class="portal" href="/checklist"><img class="icono" src="{{ url_for('static', filename='iconos/checklist.svg') }}" alt=""><strong>Checklist por perfil</strong><span class="txt">Qué documentos exige cada perfil</span></a>
 </div>
 
-<h2 class="seccion">Empleados por perfil</h2>
+<h2 class="seccion">Colaboradores por perfil</h2>
 <div class="portales">
 <a class="portal" href="/empleados?perfil=administrativo"><img class="icono" src="{{ url_for('static', filename='iconos/administrativo.svg') }}" alt=""><strong>Administrativo</strong><span class="txt">Solo el personal administrativo</span></a>
 <a class="portal" href="/empleados?perfil=medico"><img class="icono" src="{{ url_for('static', filename='iconos/medico.svg') }}" alt=""><strong>Médico</strong><span class="txt">Solo los médicos</span></a>
@@ -47,9 +47,9 @@
 {% for t in ["DUI", "Título", "Antecedentes Penal", "Solvencia PNP", "Colegiatura médica", "Especialidad", "Junta de Vigilancia"] %}<a href="/documentos?tipo={{ t|urlencode }}">{{ t }}</a>{% endfor %}
 </nav>
 
-<h2 class="seccion">Detalle por empleado</h2>
+<h2 class="seccion">Detalle por colaborador</h2>
 <table>
-<tr><th>Empleado</th><th>Perfil</th><th>Vigentes</th><th>Vencidos</th><th>Sin archivo</th><th>Requeridos</th><th>Clasificación</th></tr>
+<tr><th>Colaborador</th><th>Perfil</th><th>Vigentes</th><th>Vencidos</th><th>Sin archivo</th><th>Requeridos</th><th>Clasificación</th></tr>
 {% for d in detalle %}
 <tr>
 <td>{{ d.nombre }}</td>
@@ -61,7 +61,7 @@
 <td><span class="badge {{ d.clase }}">{{ d.texto }}</span></td>
 </tr>
 {% else %}
-<tr><td colspan="7">No hay empleados registrados.</td></tr>
+<tr><td colspan="7">No hay colaboradores registrados.</td></tr>
 {% endfor %}
 </table>
 {% endblock %}
