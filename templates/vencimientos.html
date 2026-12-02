@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Próximos a vencer{% endblock %}
+{% block contenido %}
+<h1>Próximos a vencer</h1>
+<p class="sub">Documentos que vencen entre hoy y los próximos 30 días.</p>
+<table>
+<tr><th>Colaborador</th><th>Documento</th><th>Vence</th></tr>
+{% for f in filas %}
+<tr>
+<td>{{ f.nombre }}</td>
+<td>{{ f.documento }}</td>
+<td>{{ f.fecha_vencimiento }}</td>
+</tr>
+{% else %}
+<tr><td colspan="3">No hay documentos que venzan en los próximos 30 días.</td></tr>
+{% endfor %}
+</table>
+<div class="acciones"><a class="boton gris" href="/">Volver al dashboard</a></div>
+{% endblock %}
