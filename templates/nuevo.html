@@ -6,8 +6,15 @@
 <!-- Los errores ya no van aquí: base.html los muestra en la ventana "Revisa este dato" -->
 <div class="registro">
 <form method="POST" action="/empleados/nuevo" class="formulario">
-<label for="nombre">Nombre</label>
-<input type="text" id="nombre" name="nombre" value="{{ datos.nombre }}">
+<!-- Parte 2: el nombre va en tres campos y el DUI es nuevo. El name="..." es lo que lee Python -->
+<label for="primer_nombre">Primer nombre *</label>
+<input type="text" id="primer_nombre" name="primer_nombre" required maxlength="50" value="{{ datos.primer_nombre }}">
+<label for="segundo_nombre">Segundo nombre (opcional)</label>
+<input type="text" id="segundo_nombre" name="segundo_nombre" maxlength="50" value="{{ datos.segundo_nombre }}">
+<label for="apellidos">Apellidos *</label>
+<input type="text" id="apellidos" name="apellidos" required maxlength="100" value="{{ datos.apellidos }}">
+<label for="dui">DUI (00000000-0) *</label>
+<input type="text" id="dui" name="dui" required pattern="\d{8}-\d" maxlength="10" placeholder="00000000-0" value="{{ datos.dui }}">
 <label for="perfil">Perfil</label>
 <select id="perfil" name="perfil" onchange="mostrarRequisitos()">
 <option value="">-- Elige un perfil --</option>
