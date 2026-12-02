@@ -107,27 +107,44 @@ def nuevo():
     cursor = conexion.cursor(dictionary=True)
     perfiles = obtener_perfiles(cursor)
     error = ""
-    datos = {"nombre": "", "perfil": "", "fecha_ingreso": "", "correo": ""}
+    datos = {"primer_nombre": "", "segundo_nombre": "", "apellidos": "", "dui": "",
+             "perfil": "", "fecha_ingreso": "", "correo": ""}
 
     if request.method == "POST":
-        nombre = request.form["nombre"].strip()
-        perfil = request.form["perfil"]
-        fecha = request.form["fecha_ingreso"].strip()
-        correo = request.form["correo"].strip()
-        datos = {"nombre": nombre, "perfil": perfil, "fecha_ingreso": fecha, "correo": correo}
+        # Parte 2: el nombre llega en tres partes y el DUI es un campo nuevo
+        primer = request.form.get("primer_nombre", "").strip()
+        segundo = request.form.get("segundo_nombre", "").strip()
+        apellidos = request.form.get("apellidos", "").strip()
+        dui = request.form.get("dui", "").strip()
+        perfil = request.form.get("perfil", "")
+        fecha = request.form.get("fecha_ingreso", "").strip()
+        correo = request.form.get("correo", "").strip()
+        datos = {"primer_nombre": primer, "segundo_nombre": segundo, "apellidos": apellidos, "dui": dui,
+                 "perfil": perfil, "fecha_ingreso": fecha, "correo": correo}
+        # La columna "nombre" se queda con el nombre completo ya armado (listas y búsquedas la usan)
+        nombre = " ".join(p for p in [primer, segundo, apellidos] if p)
 
         fecha_valida = True
         try:
             datetime.strptime(fecha, "%Y-%m-%d")
         except ValueError:
             fecha_valida = False
-            
+
         cursor.execute("SELECT id FROM empleados WHERE correo = %s", (correo,))
         correo_repetido = cursor.fetchone() is not None
-        if nombre == "":
-            error = "El nombre no puede estar vacío."
-        elif len(nombre) < 3:
-            error = "El nombre debe tener al menos 3 letras."
+        # El DUI es UNIQUE en la base: se revisa antes para mostrar un mensaje y no un error de MySQL
+        cursor.execute("SELECT id FROM empleados WHERE dui = %s", (dui,))
+        dui_repetido = cursor.fetchone() is not None
+        if len(primer) < 3:
+            error = "El primer nombre debe tener al menos 3 letras."
+        elif not apellidos:
+            error = "Los apellidos son obligatorios."
+        elif len(nombre) > 60:
+            error = "El nombre completo no puede pasar de 60 letras."
+        elif not re.match(r"^\d{8}-\d$", dui):
+            error = "El DUI debe tener el formato 00000000-0."
+        elif dui_repetido:
+            error = "Ya existe un empleado con ese DUI."
         elif perfil not in perfiles:
             error = "Elige un perfil de la lista."
         elif not fecha_valida:
@@ -138,8 +155,9 @@ def nuevo():
             error = "Ya existe un empleado con ese correo."
         else:
             cursor.execute(
-                "INSERT INTO empleados (nombre, perfil, fecha_ingreso, correo) VALUES (%s, %s, %s, %s)",
-                (nombre, perfil, fecha, correo))
+                "INSERT INTO empleados (nombre, perfil, fecha_ingreso, correo, primer_nombre, segundo_nombre, apellidos, dui) "
+                "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                (nombre, perfil, fecha, correo, primer, segundo or None, apellidos, dui))
             emp_id = cursor.lastrowid
             cursor.execute("SELECT documento FROM checklist WHERE perfil = %s", (perfil,))
             for r in cursor.fetchall():
