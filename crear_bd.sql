@@ -20,7 +20,12 @@ CREATE TABLE empleados (
     nombre VARCHAR(60) NOT NULL,
     perfil VARCHAR(20) NOT NULL,
     fecha_ingreso DATE NOT NULL,
-    correo VARCHAR(80) NOT NULL
+    correo VARCHAR(80) NOT NULL,
+    -- Parte 2 (Fiorella): nombre dividido y DUI. "nombre" guarda el nombre completo ya armado
+    primer_nombre VARCHAR(50) NULL,
+    segundo_nombre VARCHAR(50) NULL,
+    apellidos VARCHAR(100) NULL,
+    dui VARCHAR(10) NULL UNIQUE
 );
 
 -- Tabla relacionada (hija): cada documento pertenece a un empleado
@@ -47,14 +52,21 @@ INSERT INTO checklist (perfil, documento) VALUES
 ('enfermeria', 'Título'),
 ('enfermeria', 'Antecedentes Penal'),
 ('enfermeria', 'Solvencia PNP'),
-('enfermeria', 'Junta de Vigilancia');
+('enfermeria', 'Junta de Vigilancia'),
+-- Parte 2 (Fiorella): documentos personales para todo el personal
+('administrativo', 'Pasaporte'),
+('administrativo', 'Partida de nacimiento'),
+('medico', 'Pasaporte'),
+('medico', 'Partida de nacimiento'),
+('enfermeria', 'Pasaporte'),
+('enfermeria', 'Partida de nacimiento');
 
-INSERT INTO empleados (nombre, perfil, fecha_ingreso, correo) VALUES
-('Ana', 'administrativo', '2022-03-15', 'ana@hospital.com'),
-('Carlos', 'medico', '2021-07-01', 'carlos@hospital.com'),
-('Maria', 'enfermeria', '2023-01-10', 'maria@hospital.com'),
-('Luis', 'administrativo', '2024-05-20', 'luis@hospital.com'),
-('Sofia', 'medico', '2020-11-02', 'sofia@hospital.com');
+INSERT INTO empleados (nombre, perfil, fecha_ingreso, correo, primer_nombre, segundo_nombre, apellidos, dui) VALUES
+('Ana Lucía López', 'administrativo', '2022-03-15', 'ana@hospital.com', 'Ana', 'Lucía', 'López', '01234567-8'),
+('Carlos Martínez', 'medico', '2021-07-01', 'carlos@hospital.com', 'Carlos', NULL, 'Martínez', '02345678-9'),
+('Maria José Hernández', 'enfermeria', '2023-01-10', 'maria@hospital.com', 'Maria', 'José', 'Hernández', '03456789-0'),
+('Luis Ramírez', 'administrativo', '2024-05-20', 'luis@hospital.com', 'Luis', NULL, 'Ramírez', '04567890-1'),
+('Sofia Elena Castro', 'medico', '2020-11-02', 'sofia@hospital.com', 'Sofia', 'Elena', 'Castro', '05678901-2');
 
 INSERT INTO documentos (empleado_id, documento, estado) VALUES
 (1, 'DUI', 'Completo'),
@@ -82,6 +94,12 @@ INSERT INTO documentos (empleado_id, documento, estado) VALUES
 (5, 'Solvencia PNP', 'Completo'),
 (5, 'Colegiatura médica', 'Completo'),
 (5, 'Especialidad', 'Completo');
+
+-- Parte 2 (Fiorella): Pasaporte y Partida de nacimiento en Pendiente para los empleados de ejemplo
+INSERT INTO documentos (empleado_id, documento, estado)
+SELECT e.id, c.documento, 'Pendiente'
+FROM empleados e JOIN checklist c ON c.perfil = e.perfil
+WHERE c.documento IN ('Pasaporte', 'Partida de nacimiento');
 
 -- Tarea 3: archivos subidos (PDF, Word o imagen del Título), con versiones 
 CREATE TABLE archivos ( 
